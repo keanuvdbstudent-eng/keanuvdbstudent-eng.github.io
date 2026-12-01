@@ -440,6 +440,7 @@
     .blog-entry .be-preview p { margin-bottom: 10px; }
     .be-photo { margin: 14px 0 6px; }
     .be-photo img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; display: block; }
+    .be-photo img.fit-contain { object-fit: contain; max-height: 520px; background: #f3f1f4; }
     .be-video video { width: 100%; max-width: 320px; border-radius: 12px; display: block; background: #000; }
     .be-photo figcaption { font-size: .8rem; color: var(--grey); margin-top: 6px; font-style: italic; }
     .be-comment-btn {
@@ -1023,7 +1024,7 @@
       title: 'Week 4: eerste kwalificatiegesprekken en een bocht in mijn stage',
       photos: [
         { src: 'img/week4-kantoor.jpg', caption: 'Mijn werkplek op kantoor, waar de flowcharts vorm kregen.' },
-        { src: 'img/week4-flowchart.jpg', caption: 'Een eerste versie van mijn flowchart over de CRM-pipeline, in de huisstijl van Odoo.' },
+        { src: 'img/week4-flowchart.jpg', fit: 'contain', caption: 'Een pagina uit mijn SOP over de CRM-pipeline: welke fase krijgt een zaak na een bezoek?' },
       ],
       content: `
 <p>De week waarin de eerste bezoeken iets opleverden. En de week waarin mijn stage een andere richting kreeg.</p>
@@ -1045,8 +1046,8 @@
       title: 'Week 5: van de baan naar de ontwerptafel',
       photos: [
         { src: 'img/week5-eetzaal.jpg', caption: 'Terug op kantoor na de herfstvakantie. In de eetzaal schuift iedereen samen aan voor de middagpauze.' },
-        { src: 'img/week5-flyer.jpg', caption: 'Mijn A5-flyer voor horecazaken. De call-to-action: een vrijblijvend kennismakingsgesprek, geen demo.' },
-        { src: 'img/week5-folder.jpg', caption: 'De folder in drie luiken. De rustige versie haalde het van de drukke.' },
+        { src: 'img/week5-flyer.jpg', fit: 'contain', caption: 'De interactieve versie van mijn A5-flyer, met een test van 30 seconden. De call-to-action: een vrijblijvend kennismakingsgesprek, geen demo.' },
+        { src: 'img/week5-folder.jpg', fit: 'contain', caption: 'De folder in drie luiken. De rustige versie haalde het van de drukke.' },
       ],
       content: `
 <p>Een korte week na de herfstvakantie, en de eerste volledig in de nieuwe richting van mijn stage.</p>
@@ -1088,7 +1089,7 @@
       title: 'Mijn laatste stageweken: video\'s monteren en alles netjes doorgeven',
       photos: [
         { src: 'img/week7-video.jpg', caption: 'De openingskaart van de recruitmentvideo die ik monteerde, met Engelse ondertitels voor de schermen op jobbeurzen.' },
-        { video: 'img/tiktok-stagiairs.mp4', caption: 'De TikTok die ik samen met mijn medestagiairs maakte.' },
+        { video: 'img/tiktok-stagiairs.mp4', poster: 'img/tiktok-stagiairs-poster.jpg', caption: 'De office tour die ik samen met mijn medestagiairs opnam, met een knipoog naar een bekende TikTok-trend.' },
       ],
       content: `
 <p>De laatste rechte lijn. Op 1 december zat mijn stage bij Odoo erop.</p>
@@ -1112,8 +1113,8 @@
     const figs = (post.photos || []).map(p => `
       <figure class="be-photo${p.video ? ' be-video' : ''}">
         ${p.video
-          ? `<video src="${p.video}" controls playsinline preload="metadata" onerror="this.closest('figure').remove()"></video>`
-          : `<img src="${p.src}" alt="${p.caption}" onerror="this.closest('figure').remove()">`}
+          ? `<video src="${p.video}" poster="${p.poster || ''}" controls playsinline preload="none" onerror="this.closest('figure').remove()"></video>`
+          : `<img src="${p.src}" alt="${p.caption}"${p.fit ? ' class="fit-contain"' : ''} onerror="this.closest('figure').remove()">`}
         <figcaption>${p.caption}</figcaption>
       </figure>`).join('');
     const i = post.content.indexOf('</p>') + 4;
