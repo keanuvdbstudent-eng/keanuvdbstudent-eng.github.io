@@ -438,6 +438,10 @@
       margin: 18px 0 6px;
     }
     .blog-entry .be-preview p { margin-bottom: 10px; }
+    .be-photo { margin: 14px 0 6px; }
+    .be-photo img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; display: block; }
+    .be-video video { width: 100%; max-width: 320px; border-radius: 12px; display: block; background: #000; }
+    .be-photo figcaption { font-size: .8rem; color: var(--grey); margin-top: 6px; font-style: italic; }
     .be-comment-btn {
       margin-top: 8px;
       background: none;
@@ -944,154 +948,177 @@
   // Nieuwste post bovenaan = omgekeerde volgorde in de array.
   // ════════════════════════════════════════════════════════════
   const BLOG_POSTS = [
-    // Plak hier je posts zodra WPL1 begint, zie het voorbeeld hierboven.
+    // Elke post kan foto's hebben: zet het bestand in de map img/ en vul de bestandsnaam in.
+    // Bestaat een foto (nog) niet, dan wordt ze gewoon niet getoond.
     {
+      id: 'week-1',
       date: 'Week 1 · 5 tot 7 oktober 2026',
       title: 'Week 1 bij Odoo: van onboardingvideo\'s naar mijn eerste eigen kassa',
+      photos: [
+        { src: 'img/week1-ontspanning.jpg', caption: 'De ontspanningsruimte op kantoor. Aan de pingpongtafel leer je snel collega\'s van andere teams kennen.' },
+      ],
       content: `
-<p>Maandag 5 oktober stapte ik binnen op het kantoor van Odoo in Antwerpen. Eerste opdracht: mijn laptop installeren. Tegen het einde van de dag wist ik al dat ik de komende weken vooral cafés, restaurants en frituren ga leren kennen.</p>
+<p>Maandag 5 oktober stapte ik binnen bij Odoo in Antwerpen. Eerste opdracht: mijn laptop installeren. Tegen de avond wist ik al dat ik de komende weken vooral cafés, restaurants en frituren ga leren kennen.</p>
 
-<h4>Odoo in vijf zinnen</h4>
-<p>Odoo is een Belgisch softwarebedrijf dat alles-in-één bedrijfssoftware maakt, vooral voor kmo's. In plaats van één groot pakket bestaat Odoo uit apps die naadloos op elkaar aansluiten: kassa, boekhouding, CRM, voorraad, website, reservaties en nog veel meer. Een ondernemer start met wat hij nodig heeft en breidt uit wanneer hij groeit. De missie van oprichter Fabien Pinckaers is om het potentieel van bedrijven vrij te maken met tools die gebruikers graag gebruiken. Odoo zit in de IT-sector, en de expertise is eigenlijk één ding: alles wat een bedrijf nodig heeft, samenbrengen in één systeem.</p>
+<h4>Odoo in het kort</h4>
+<p>Odoo is een Belgisch softwarebedrijf dat alles-in-één bedrijfssoftware maakt, vooral voor kmo's. Kassa, boekhouding, CRM, voorraad en website zijn apps die op elkaar aansluiten. Horeca is een van de sectoren waar Odoo bewust op inzet, met een eigen team van sales tot installatie.</p>
 
-<h4>Het Horeca-project</h4>
-<p>Odoo kiest bewust een paar sectoren om zich op te focussen, en horeca is er daar één van. Het doel is ambitieus: dat cafés, restaurants, bars en frituren in heel België met Odoo gaan werken. Daarvoor is er een volledig team opgezet, van sales tot experts die de software bij de klant installeren.</p>
+<h4>Mijn plek</h4>
+<p>Ik zit in Outside Sales, in de squad Horeca. Wij gaan langs bij de zaak zelf. Tekent een klant, dan nemen de Business Analysts en een netwerkexpert het over. Elke deur waar ik binnenstap, is dus ook een stukje communicatie voor het merk.</p>
 
-<h4>Mijn plek in de organisatie</h4>
-<p>Ik werk in Sales, en daar is een duidelijke splitsing. Inside Sales verkoopt op afstand, via telefoon en video. Outside Sales, waar ik zit, gaat langs bij de zaak zelf. Binnen Outside Sales zit ik in de squad Horeca, met een squad leader die ons coacht en opvolgt. Tekent een klant, dan nemen de Business Analysts het over om Odoo op maat van de zaak in te richten, en een netwerkexpert komt de hardware installeren. De structuur is erg plat, met weinig lagen tussen ons en de directie.</p>
+<h4>Deze week</h4>
+<p>Onboarding, accounts aanmaken en veel video's en oefeningen over de kassa, het CRM en facturatie. Het team is jong en toegankelijk. Je wisselt vlot tussen Nederlands en Engels, en de pingpongtafel helpt om snel collega's te leren kennen.</p>
 
-<h4>En marketing en communicatie?</h4>
-<p>Odoo heeft een aparte marketingafdeling, maar in mijn team zit marcom verrassend dicht bij het werk. Onze missie is niet alleen verkopen, maar ook de naamsbekendheid en zichtbaarheid van Odoo in de horeca vergroten. Elke deur waar ik binnenstap, is dus ook een vorm van persoonlijke communicatie. En elke demo die we bouwen, is eigenlijk een presentatie op maat van één zaak.</p>
-
-<h4>Wat deed ik deze week?</h4>
-<p>Dag één stond in het teken van onboarding: HR-intro, accounts aanmaken en een presentatie over onze rol, missie en regio's. Daarna dook ik in hoe een restaurant echt werkt, van reservatie tot betaling, en wie er allemaal bij betrokken is: keuken, zaal, leveranciers, boekhouder en zelfs het FAVV. Dinsdag en woensdag volgden video's en oefeningen over de kassa (PoS), van apparatenbeheer tot de praktijk in een restaurant, plus een eerste kennismaking met CRM, facturatie en boekhouding.</p>
-
-<h4>De sfeer</h4>
-<p>Wat me deze week het meest opviel, is hoe los en toegankelijk alles aanvoelt. Het team is vrij jong, en dat merk je: niemand doet moeilijk als je een vraag stelt. Op de werkvloer wissel je vlot tussen Nederlands en Engels, afhankelijk van met wie je praat. We werken van 9 tot half zes, met een uur middagpauze in de eetzaal. Tussendoor staat er ook een pingpongtafel, en dat helpt om snel met collega's van andere teams aan de praat te raken.</p>
-
-<h4>Wat komt er?</h4>
-<p>De komende dagen staan de laatste workshops op het programma: hoe je een eerste gesprek aanpakt in een drukke zaak, hoe je een klant kwalificeert, hoe je een demo opbouwt als een verhaal, en wie onze concurrenten zijn. Daarna gaan we zelf de baan op. Ik prospecteer dan in mijn eigen regio Antwerpen, met de fiets, langs horecazaken. Wat ik daar leer, volg ik op in het CRM, en voor geïnteresseerde zaken bouw ik een demo op maat. Daar ben ik eigenlijk al mee bezig: een kassademo voor een café.</p>
+<h4>Volgende week</h4>
+<p>De laatste workshops, en daarna zelf de baan op: met de fiets langs horecazaken in Antwerpen.</p>
 `,
-      id: 'week-1',
     },
     {
       id: 'week-2',
       date: 'Week 2 · 12 tot 14 oktober 2026',
       title: 'Week 2 bij Odoo: demo\'s bouwen, onderhandelen en voor het eerst de straat op',
+      photos: [
+        { src: 'img/week2-inkom.jpg', caption: 'De inkom van het gebouw waar het kantoor van Odoo Antwerpen zit. Woensdag vertrokken we van hieruit voor het eerst samen de stad in.' },
+      ],
       content: `
-<p>Week twee was de laatste week van de opleiding, en je voelde dat het menens werd. Minder video's, meer zelf doen.</p>
+<p>De laatste week van de opleiding. Minder video's, meer zelf doen.</p>
 
-<h4>Een kassa bouwen voor een echt café</h4>
-<p>Maandag kregen we eerst een demo van Odoo Horeca, zoals een klant die te zien krijgt. Daarna was het aan ons. Ik zette een demokassa op voor een café: productcategorieën, een zaalplan met binnen en terras, fooien en bestellen aan tafel via een QR-code. Klinkt technisch, maar het interessantste was de vraag erachter: hoe ziet een drukke avond in die zaak eruit, en wat moet de kassa dan kunnen? Een demo werkt pas als de uitbater er zijn eigen zaak in herkent.</p>
+<h4>Een kassa voor een echt café</h4>
+<p>Ik zette een demokassa op met een zaalplan, een terras, fooien en bestellen via een QR-code aan tafel. De echte vraag erachter: hoe ziet een drukke avond in die zaak eruit? Een demo werkt pas als de uitbater er zijn eigen zaak in herkent.</p>
 
-<h4>De Prospect Journey</h4>
-<p>In de workshop over de Prospect Journey leerde ik hoe een lead door het CRM loopt. Elke zaak start in de fase Territory en schuift door naar Qualified, Proposition en Negotiation, tot ze op Won of Lost belandt. Wat me vooral bijbleef: in onze squad toon je geen demo voor je een zaak goed gekwalificeerd hebt. Eerst luisteren, dan pas tonen. Ik heb de workshop opgenomen en uitgeschreven, zodat ik de stappen later rustig kan herlezen.</p>
+<h4>Eerst luisteren, dan tonen</h4>
+<p>In de workshop over de Prospect Journey zag ik hoe een lead door het CRM loopt, van Territory tot Won of Lost. Wat bleef hangen: in onze squad toon je geen demo voor je een zaak goed gekwalificeerd hebt.</p>
 
-<h4>Onderhandelen en rollenspel</h4>
-<p>Dinsdag stond in het teken van onderhandelen, gevolgd door een sessie over de cultuur en waarden van Odoo. Daarna deden we een sales-rollenspel en gaven wij als stagiairs zelf een horecademo voor de squad. Een demo geven voor collega's die alle antwoorden al kennen, is spannender dan het klinkt. Je krijgt wel meteen eerlijke feedback.</p>
+<h4>Voor het eerst de straat op</h4>
+<p>Na onderhandelen en een sales-rollenspel trokken we woensdag met de squad de stad in. Binnenstappen bij iemand die je niet verwacht, is iets helemaal anders dan een rollenspel. En tijdens de lunchrush heeft niemand tijd voor je.</p>
 
-<h4>Eerste keer op de baan</h4>
-<p>Woensdag trokken we voor het eerst met de hele squad de stad in om te oefenen hoe je een horecazaak aanspreekt. Binnenstappen bij iemand die je niet verwacht, is iets helemaal anders dan een rollenspel. Je merkt snel dat timing alles is: tijdens de lunchrush heeft niemand tijd voor je. Na een bezoek stuurden we meteen een opvolgmail met een link om een afspraak in te plannen.</p>
-
-<h4>Even schakelen met school</h4>
-<p>Diezelfde dag had ik een stagegesprek met mijn mentor en mijn lector. De opleiding bij Odoo duurde zeven dagen, en dat is veel binnen een stage van 21 dagen. Twee van die dagen vielen bovendien buiten mijn afgesproken stagedagen, waardoor ik ze niet mocht volgen. We bekeken samen hoe ik dat kan opvangen, onder meer via het e-learningplatform van Odoo. Mijn les: verandert er iets aan je planning, dan overleg je eerst met school en niet achteraf.</p>
-
-<h4>Wat neem ik mee?</h4>
-<p>Een goede demo begint niet bij de software, maar bij de zaak. En wat je in een rollenspel leert, valt pas echt op zijn plaats als je voor een echte toog staat.</p>
+<h4>Wat ik meeneem</h4>
+<p>Twee opleidingsdagen vielen buiten mijn stagedagen. Samen met school zochten we een oplossing via e-learning. Mijn les: verandert je planning, overleg dan eerst en niet achteraf.</p>
 `,
     },
     {
       id: 'week-3',
       date: 'Week 3 · 19 tot 21 oktober 2026',
       title: 'Week 3: met de fiets door Antwerpen, 32 horecazaken verder',
+      photos: [
+        { src: 'img/week3-fietsen.jpg', caption: 'De fietsenstalling aan kantoor. Van hieruit vertrok ik op prospectietocht door Antwerpen.' },
+      ],
       content: `
-<p>Deze week begon het echte werk. Geen workshops meer, maar een fiets, een route en een stad vol cafés en restaurants.</p>
+<p>Geen workshops meer, maar een fiets, een route en een stad vol cafés en restaurants.</p>
 
-<h4>Hoe ziet een prospectiedag eruit?</h4>
-<p>Maandag deed ik mijn eerste volledige prospectiedag in het centrum van Antwerpen. Dinsdag trok ik naar Borgerhout en de buurt rond de Ossenmarkt. Op twee dagen stapte ik bij 32 zaken binnen. Mijn route plan ik vooraf, en daarbij hou ik rekening met de openingsuren en vooral met de lunch- en avonddienst. Om half één binnenvallen in een brasserie? Dan sta je gewoon in de weg. Tussen twee diensten in heeft een uitbater wel even tijd.</p>
-
-<h4>Wat vraag je dan?</h4>
-<p>Ik ga niet binnen om meteen te verkopen. Ik wil vooral weten met welk kassasysteem een zaak werkt, wat goed loopt en waar ze tegenaan lopen. Vaak is de eigenaar er niet, en dan probeer ik te achterhalen wanneer ik hem of haar wel kan treffen. Na twee dagen had ik vier warme leads en één hete lead: een zaak die echt wilde doorpraten.</p>
+<h4>Twee dagen, 32 zaken</h4>
+<p>Maandag het centrum, dinsdag Borgerhout en de buurt rond de Ossenmarkt. Mijn route plan ik rond de lunch- en avonddienst. Om half één binnenvallen in een brasserie? Dan sta je gewoon in de weg.</p>
+<p>Ik ga niet binnen om meteen te verkopen. Ik wil weten met welk kassasysteem een zaak werkt en waar ze tegenaan lopen. Resultaat na twee dagen: vier warme leads en één hete.</p>
 
 <h4>Alles bijhouden</h4>
-<p>Met zoveel bezoeken op een dag ben je het overzicht snel kwijt. Daarom noteer ik elk bezoek meteen op mijn gsm: status, interesse, huidig systeem, pijnpunten en de volgende stap. Elke bezochte zaak pin ik op een gedeelde Google Maps-lijst van alle horecastagiairs, zodat we niet twee keer bij dezelfde deur aankloppen. 's Avonds zet ik alles in het CRM van Odoo.</p>
+<p>Elk bezoek noteer ik meteen op mijn gsm en pin ik op een gedeelde kaart van alle horecastagiairs, zodat we niet twee keer bij dezelfde deur aankloppen. Woensdag op kantoor volg ik alles op.</p>
 
-<h4>Woensdag: kantoordag</h4>
-<p>Woensdag zat ik op kantoor in Berchem. Dan volg ik de bezoeken op met mails en telefoons, werk ik het CRM bij en plan ik de route voor volgende week. Ik had ook een 1-on-1 met mijn squad leader, waarin we overliepen hoe de eerste velddagen gelopen waren.</p>
-
-<h4>Wat neem ik mee?</h4>
-<p>Prospecteren is voor een groot deel planning en opvolging. Het gesprek aan de toog is maar een klein stukje; het werk ervoor en erna maakt het verschil. Eigenlijk is dat ook gewoon communicatie: de juiste boodschap, op het juiste moment, bij de juiste persoon.</p>
+<h4>Wat ik meeneem</h4>
+<p>Het gesprek aan de toog is maar een klein stukje. Het werk ervoor en erna maakt het verschil: de juiste boodschap, op het juiste moment, bij de juiste persoon.</p>
 `,
     },
     {
       id: 'week-4',
       date: 'Week 4 · 26 tot 28 oktober 2026',
       title: 'Week 4: eerste kwalificatiegesprekken en een bocht in mijn stage',
+      photos: [
+        { src: 'img/week4-kantoor.jpg', caption: 'Mijn werkplek op kantoor, waar de flowcharts vorm kregen.' },
+        { src: 'img/week4-flowchart.jpg', caption: 'Een eerste versie van mijn flowchart over de CRM-pipeline, in de huisstijl van Odoo.' },
+      ],
       content: `
-<p>Week vier was de week waarin de eerste bezoeken iets opleverden. Het was ook de week waarin mijn stage een andere richting kreeg.</p>
+<p>De week waarin de eerste bezoeken iets opleverden. En de week waarin mijn stage een andere richting kreeg.</p>
 
 <h4>Van bezoek naar gesprek</h4>
-<p>Maandag en dinsdag ging ik opnieuw op pad in Antwerpen, goed voor zeventien bezoeken. Het verschil met vorige week: nu kwamen er ook afspraken uit. Ik legde een afspraak vast voor een kwalificatiegesprek en voerde dinsdag mijn eerste echte kwalificatiegesprek bij een bar die ik de week ervoor had bezocht. In zo'n gesprek bekijk je samen met de uitbater hoe de zaak draait en wat hij nodig heeft, nog voor je iets toont. Pas daarna volgt een demo op maat. Reken al snel op een halfuur, maar dan weet je tenminste waarover je praat. Na dat gesprek kreeg ik bovendien een doorverwijzing naar een nieuwe lead. Mond-tot-mondreclame werkt dus ook in B2B.</p>
+<p>Zeventien bezoeken, en nu kwamen er ook afspraken uit. Dinsdag voerde ik mijn eerste kwalificatiegesprek bij een bar. Je bekijkt samen hoe de zaak draait, nog voor je iets toont. Achteraf kreeg ik er zelfs een doorverwijzing bij. Mond-tot-mondreclame werkt dus ook in B2B.</p>
 
-<h4>SOP voor nieuwe collega's</h4>
-<p>Woensdag begon ik op kantoor aan SOP-materiaal: flowcharts die stap voor stap tonen hoe een lead door de CRM-pipeline gaat. Ze zijn bedoeld voor nieuwe collega's en stagiairs, in de huisstijl van Odoo. Hier kon ik voor het eerst echt inzetten wat ik in mijn opleiding leer: een proces dat vooral in hoofden zit, helder en visueel uitleggen.</p>
+<h4>Flowcharts voor nieuwe collega's</h4>
+<p>Woensdag begon ik aan flowcharts die tonen hoe een lead door de CRM-pipeline gaat. Een proces dat vooral in hoofden zit, helder en visueel maken: daar komt mijn opleiding echt van pas.</p>
 
 <h4>Een bocht in mijn stage</h4>
-<p>Diezelfde dag zat ik samen met mijn stagecoach en mijn begeleider van school. De conclusie was eerlijk: mijn stage leunde te sterk op sales en sloot daardoor niet genoeg aan bij de leerdoelen van Marketing- en Communicatiesupport. Daarom ga ik niet meer op de baan. Mijn bestaande leads volg ik wel verder op, maar de focus verschuift naar marketing en communicatie: content voor sociale media, klantcommunicatie, een flyer voor horecazaken en een onboardingpakket voor nieuwe stagiairs.</p>
-<p>Wat ik de voorbije weken op straat leerde, gooi ik daarbij niet weg. De flyer bouw ik net op de vragen en bezwaren die ik aan de toog hoorde. Wie zelf tientallen keren heeft uitgelegd wat Odoo doet, weet ook welke zinnen blijven hangen en welke niet.</p>
-
-<h4>Wat komt er?</h4>
-<p>De komende weken werk ik aan de horecaflyer, de flowcharts en het onboardingpakket, en aan content die toont hoe een horecastage bij Odoo eruitziet. De flyer stuurt niet naar een demo, maar naar een eerste kennismakingsgesprek. Zo blijft de volgorde die ik op de baan leerde overeind: eerst luisteren, dan tonen.</p>
+<p>Samen met mijn stagecoach en mijn begeleider van school kwamen we tot een eerlijke conclusie: te veel sales, te weinig marketing en communicatie. Ik ga niet meer op de baan. Mijn focus wordt content, klantcommunicatie, een flyer en een onboardingpakket.</p>
+<p>Wat ik op straat leerde, gooi ik niet weg. De flyer bouw ik op de bezwaren die ik aan de toog hoorde.</p>
 `,
     },
     {
       id: 'week-5',
       date: 'Week 5 · 9 en 10 november 2026',
       title: 'Week 5: van de baan naar de ontwerptafel',
+      photos: [
+        { src: 'img/week5-eetzaal.jpg', caption: 'Terug op kantoor na de herfstvakantie. In de eetzaal schuift iedereen samen aan voor de middagpauze.' },
+        { src: 'img/week5-flyer.jpg', caption: 'Mijn A5-flyer voor horecazaken. De call-to-action: een vrijblijvend kennismakingsgesprek, geen demo.' },
+        { src: 'img/week5-folder.jpg', caption: 'De folder in drie luiken. De rustige versie haalde het van de drukke.' },
+      ],
       content: `
-<p>Na de herfstvakantie was ik terug op kantoor. Het werd een korte week: maandag en dinsdag, want woensdag was het Wapenstilstand. Het was ook de eerste week waarin ik volledig in de nieuwe richting van mijn stage werkte.</p>
+<p>Een korte week na de herfstvakantie, en de eerste volledig in de nieuwe richting van mijn stage.</p>
 
-<h4>Nog één kwalificatiegesprek</h4>
-<p>Maandag stond er nog een kwalificatiegesprek gepland bij een koffiebar, een lead van voor de ommezwaai. Ik zat samen met de twee zaakvoerders. Vooraf maakte ik een eigen formulier met de vragen per onderdeel: hoe de zaak draait, welke kassa ze nu gebruiken, hoe bestellingen lopen, welke hardware er staat en hoe ze betalen. Zo kon ik echt luisteren, in plaats van na elk antwoord naar mijn volgende vraag te zoeken. Daarna zette ik alles in het CRM en werd er een demo ingepland. Die houden we bewust klein en eenvoudig, met ook even een blik op hun website.</p>
+<h4>Nog één gesprek</h4>
+<p>Maandag had ik nog een kwalificatiegesprek bij een koffiebar. Vooraf maakte ik een eigen vragenformulier. Zo kon ik echt luisteren, in plaats van na elk antwoord naar mijn volgende vraag te zoeken.</p>
 
 <h4>Een flyer die begint aan de toog</h4>
-<p>Het grootste deel van de week ging naar promomateriaal voor horecazaken. De A5-flyer maakte ik in twee versies: één om samen met de uitbater in te vullen, en één die puur informeert. Het blok over wat we vaak horen, noemde ik eerst "vragen". Tot ik besefte dat het eigenlijk bezwaren zijn. Dat lijkt een detail, maar het verandert hoe je erop antwoordt. Een voetnoot over de nieuwe kassaregels in de horeca (GKS 2.0) heb ik eerst nagetrokken voor ik ze liet staan. Op een flyer die je achterlaat bij een klant, moet zo'n feit gewoon kloppen.</p>
-<p>Daarnaast maakte ik een folder in drie luiken en een LinkedIn-carrousel van acht slides, "Eén avond achter de toog". Die volgt één bestelling, van de tafel tot in de boekhouding. Alles in InDesign en in de huisstijl van Odoo. Van de folder maakte ik ook een kleurrijkere versie met meer foto's, maar die was te druk. Ik ben teruggegaan naar de rustige versie. Minder is soms echt meer. En overal staat dezelfde call-to-action: geen demo, maar een vrijblijvend kennismakingsgesprek.</p>
-
-<h4>Leads loslaten</h4>
-<p>Dinsdag maakte ik een overzicht van alle leads die nog opgevolgd moeten worden. Omdat ik niet meer bij klanten langs mag gaan, worden ze verdeeld onder collega's van het horecateam. De SOP's, flyers, folder en carrousel zette ik klaar om te delen met mijn teamlead en mijn mentor. Ik werkte ook een paar LinkedIn-posts over mijn stage uit.</p>
+<p>De rest van de week stond ik aan de ontwerptafel. Ik maakte een A5-flyer in twee versies, een folder in drie luiken en een LinkedIn-carrousel over één bestelling, van de tafel tot in de boekhouding. Het blok "vragen" heet nu "bezwaren". Een detail, maar het verandert hoe je antwoordt.</p>
+<p>Van de folder maakte ik ook een kleurrijke versie. Te druk. Ik ging terug naar de rustige. Minder is soms echt meer.</p>
 
 <h4>Wat ik meeneem</h4>
-<p>Het voelde even vreemd om zaken los te laten waar ik zelf mee begonnen ben. Tegelijk was ik deze week meer met mijn opleiding bezig dan ooit: voor wie schrijf je, wat moet die persoon onthouden en wat moet hij daarna doen. Dat zijn precies de vragen die we op school stellen, alleen staat er nu een echte uitbater aan de andere kant.</p>
-
-<h4>Volgende week</h4>
-<p>Maandag brainstorm ik met marketing over content voor sociale media. Daarnaast werk ik verder aan het onboardingpakket voor nieuwe horecastagiairs: hoe je een bezoekdag plant, je bezoeken bijhoudt en je leads opvolgt.</p>
+<p>Leads loslaten waar je zelf mee begonnen bent, voelt vreemd. Tegelijk was ik nooit zo dicht bij mijn opleiding: voor wie schrijf je, en wat moet die persoon daarna doen?</p>
 `,
     },
     {
       id: 'week-6',
       date: 'Week 6 · 16 tot 18 november 2026',
       title: 'Week 6: van verkoopmateriaal naar recruitmentcontent',
+      photos: [
+        { src: 'img/week6-keuken.jpg', caption: 'De keuken op kantoor in Berchem.' },
+      ],
       content: `
-<p>Week zes begon met een brainstorm over sociale media, samen met mijn mentor en een collega die mee een recruitmentproject trekt. Daar werd duidelijk wat ik in mijn laatste stageweken nog kan betekenen. Ik sluit aan bij een bestaand project van Odoo dat meer jonge mensen wil laten zien hoe het is om er te werken. Het doel is meer Nederlandstalige content, meer Antwerpen en meer aandacht voor de stagemogelijkheden. Veel mensen denken nog dat Odoo vooral in Wallonië zit. Daar willen ze iets aan doen.</p>
+<p>Een brainstorm over sociale media zette de toon voor mijn laatste weken. Ik sluit aan bij een project van Odoo dat jonge mensen wil tonen hoe het is om er te werken, met meer Nederlandstalige content en meer Antwerpen.</p>
 
 <h4>Een andere doelgroep</h4>
-<p>Tot nu toe schreef ik voor uitbaters van cafés en restaurants. Nu schrijf ik voor studenten die een stage zoeken. Dat is een groep die ik goed ken, want ik zit er zelf in. Toch maakt dat het niet vanzelf makkelijker. Wat ik zelf interessant vind aan mijn stage, is niet altijd wat een andere student wil weten. De vraag "voor wie schrijf je?" kwam deze week dus opnieuw terug, alleen met een ander antwoord.</p>
+<p>Tot nu toe schreef ik voor uitbaters. Nu voor studenten die een stage zoeken. Ik zit zelf in die groep, maar dat maakt het niet makkelijker. Wat ik interessant vind, is niet altijd wat een andere student wil weten.</p>
 
 <h4>Korte video, strenge regels</h4>
-<p>In het project stonden tips van een collega die content maakt voor Odoo. Maximaal 45 seconden. Een intro van een of twee seconden. Altijd ondertitels. Eerst een script schrijven, met een hook in de eerste scène. En vooral: echt gaat voor perfect. Dat sluit mooi aan bij wat we op school leren over digitale content, alleen telt het nu voor een merk dat echt bestaat.</p>
+<p>Maximaal 45 seconden, een korte intro, altijd ondertitels en een hook in de eerste scène. En vooral: echt gaat voor perfect.</p>
 
 <h4>Alles op één plek</h4>
-<p>Ik bundelde ook alles wat ik de voorbije weken maakte in één map: de flowcharts over de CRM-pipeline, de flyers, de folder en de LinkedIn-carrousel, telkens met de bewerkbare bestanden erbij. Daarnaast werkte ik een concurrentiefiche uit voor intern gebruik, met een bron bij elke vergelijking. Bundelen klinkt als administratie, maar het dwong me om terug te kijken. Voor wie is elk stuk bedoeld, wat mag naar buiten en wat blijft intern? En kan iemand anders er zonder mij mee verder?</p>
+<p>Ik bundelde alles wat ik maakte in één map, telkens met de bewerkbare bestanden erbij. Dat dwong me om terug te kijken: wat mag naar buiten, en kan iemand anders er zonder mij mee verder?</p>
+`,
+    },
+    {
+      id: 'week-7',
+      date: 'Week 7 en 8 · 23 november tot 1 december 2026',
+      title: 'Mijn laatste stageweken: video\'s monteren en alles netjes doorgeven',
+      photos: [
+        { src: 'img/week7-video.jpg', caption: 'De openingskaart van de recruitmentvideo die ik monteerde, met Engelse ondertitels voor de schermen op jobbeurzen.' },
+        { video: 'img/tiktok-stagiairs.mp4', caption: 'De TikTok die ik samen met mijn medestagiairs maakte.' },
+      ],
+      content: `
+<p>De laatste rechte lijn. Op 1 december zat mijn stage bij Odoo erop.</p>
+
+<h4>Video's monteren</h4>
+<p>Ik kreeg beeldmateriaal van collega's om recruitmentvideo's van te maken. Eerst een liggende video, "wat ik studeerde en wat ik nu doe", met Engelse ondertitels voor de schermen op jobbeurzen. Daarna kortere, verticale versies voor sociale media. Eén vaste regel: tekst komt nooit over iemands gezicht.</p>
+
+<h4>Alles doorgeven</h4>
+<p>Ik zette al mijn werk in één overdrachtsmap, met de afgewerkte bestanden en de bewerkbare versies. Zo kunnen andere teams mijn flyers, folders en flowcharts zelf afdrukken en aanpassen.</p>
+
+<h4>Nog een idee</h4>
+<p>Ik werkte ook een idee uit voor een interactieve mail naar horecaondernemers: een digitale versie van de korte test op mijn flyer, die zaken die passen naar een afspraak leidt.</p>
 
 <h4>Wat ik meeneem</h4>
-<p>Van verkoopmateriaal naar recruitmentcontent voelde eerst als een sprong. Maar de basis blijft dezelfde als aan de toog: eerst luisteren naar wie je voor je hebt, dan pas iets tonen. Het verschil is dat ik nu zelf de doelgroep ben, en dat ik dus extra moet opletten dat ik niet gewoon schrijf wat ik zelf leuk vind.</p>
-
-<h4>Volgende week</h4>
-<p>Mijn laatste stageweek met de eindevaluatie samen met mijn mentor en mijn lector. Daarnaast werk ik aan een korte video over een dag als horecastagiair en aan carrousels over stage lopen bij Odoo.</p>
+<p>Ik begon deze stage met een fiets en een route, en eindig met video's en een overdrachtsmap. De doelgroep veranderde, de vraag bleef dezelfde: voor wie maak je dit, en wat moet die persoon daarna doen?</p>
 `,
     },
   ];
+
+  function withPhotos(post) {
+    const figs = (post.photos || []).map(p => `
+      <figure class="be-photo${p.video ? ' be-video' : ''}">
+        ${p.video
+          ? `<video src="${p.video}" controls playsinline preload="metadata" onerror="this.closest('figure').remove()"></video>`
+          : `<img src="${p.src}" alt="${p.caption}" onerror="this.closest('figure').remove()">`}
+        <figcaption>${p.caption}</figcaption>
+      </figure>`).join('');
+    const i = post.content.indexOf('</p>') + 4;
+    return post.content.slice(0, i) + figs + post.content.slice(i);
+  }
 
   function renderBlog() {
     const container = document.getElementById('blog-posts-container');
@@ -1110,7 +1137,7 @@
       <div class="blog-entry" id="post-${post.id}">
         <div class="be-date">${post.date}</div>
         <div class="be-title">${post.title}</div>
-        <div class="be-preview">${post.content}</div>
+        <div class="be-preview">${withPhotos(post)}</div>
         <button class="be-comment-btn" onclick="openComments('${post.id}')">💬 Reageer op deze post</button>
         <div class="be-comments" id="comments-${post.id}"></div>
       </div>`).join('');
